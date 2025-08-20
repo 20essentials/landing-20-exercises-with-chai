@@ -1,0 +1,58 @@
+---
+import { baseUrl } from '@/utils/functions';
+import Card from './Card.astro';
+
+// Función para generar un color random en formato hex
+function randomColor() {
+  return (
+    '#' +
+    Math.floor(Math.random() * 16777215)
+      .toString(16)
+      .padStart(6, '0')
+  );
+}
+
+// Función para generar un gradiente random de 3 colores
+function randomGradient() {
+  const angle = Math.floor(Math.random() * 360); // ángulo random
+  const color1 = randomColor();
+  const color2 = randomColor();
+  const color3 = randomColor();
+  const stop = Math.floor(Math.random() * 80) + 10; // % random entre 10 y 90
+
+  return `linear-gradient(${angle}deg, ${color1}, ${color2} ${stop}%, ${color3})`;
+}
+
+// Crear tu array con gradients random
+const arrayOfSrc = Array.from({ length: 20 }, (_, i) => {
+  const index = i + 1;
+  const idxWithPad = index.toString().padStart(2, '0');
+  return {
+    href: `https://github.com/20essentials/20-exercises-with-chai/blob/main/${idxWithPad}/exercise-${index}.test.js`,
+    gradient: randomGradient()
+  };
+});
+
+---
+
+<section class='am-section'>
+  {arrayOfSrc.map(({ href, gradient }, i) => <Card gradient={gradient}  num={i + 1} href={href} />)}
+</section>
+
+<style>
+  .am-section {
+    min-height: 100vh;
+    display: grid;
+    padding: 2.2vmax;
+    gap: 2.2vmax;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17vmax, 1fr));
+    place-content: center;
+    place-items: center;
+
+    * {
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import { baseUrl } from '@/utils/functions';
+const chaiImg = baseUrl('/assets/20-exercises-with-chai.png');
+---
+
+<section>
+  <img src={chaiImg} alt='Chai Img' class='am-chai-logo' />
+</section>
+<style>
+  section {
+    height: 100vh;
+  }
+
+  .am-chai-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 35%;
+  }
+</style>
